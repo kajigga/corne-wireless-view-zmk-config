@@ -81,20 +81,21 @@
             hold-trigger-key-positions = <0 1 2 3 4 5 12 13 14 15 16 17 24 25 26 27 28 29 37 36 38>;
         };
 
-        cw_minus: cw_minus {
-            compatible = "zmk,behavior-mod-morph";
-            label = "CW_MINUS";
-            bindings = <&kp MINUS>, <&none>;
-
-            #binding-cells = <0>;
-            mods = <(MOD_RSFT|MOD_LSFT)>;
-        };
-
         BT_reset_x2tap: BT_reset_x2tap {
             compatible = "zmk,behavior-tap-dance";
             label = "BT_RESET_X2TAP";
             #binding-cells = <0>;
             bindings = <&none>, <&bt BT_CLR>;
+        };
+
+        taphold1: taphold1 {
+            compatible = "zmk,behavior-hold-tap";
+            label = "TAPHOLD1";
+            bindings = <&kp>, <&kp>;
+
+            #binding-cells = <2>;
+            tapping-term-ms = <180>;
+            flavor = "tap-preferred";
         };
     };
 
@@ -107,7 +108,7 @@
         layer_0 {
             display-name = "Base";
             bindings = <
-&kp ESC     &kp Q         &kp W        &kp E        &kp R         &kp T        &kp Y         &kp U          &kp I        &kp O        &kp P            &kp MINUS
+&kp ESC     &kp Q         &kp W        &kp E        &kp R         &kp T        &kp Y         &kp U          &kp I        &kp O        &kp P            &taphold1 LS(MINUS) MINUS
 &kp TAB     &hml LCTRL A  &hml LALT S  &hml LGUI D  &hml LSHFT F  &kp G        &kp H         &hmr RSHFT J   &hmr RGUI K  &hmr LALT L  &hmr RCTRL SEMI  &kp SQT
 &caps_word  &kp Z         &kp X        &kp C        &kp V         &kp B        &kp N         &kp M          &kp COMMA    &kp PERIOD   &kp SLASH        &kp BACKSLASH
                                        &td0         &lt 1 TAB     &kp SPACE    &lt 2 RETURN  &kp BACKSPACE  &trans
@@ -118,7 +119,7 @@
             display-name = "Nums";
             bindings = <
 &trans  &kp EXCL      &kp AT        &kp HASH      &kp DOLLAR    &kp PERCENT    &kp CARET     &kp AMPS           &kp STAR         &trans  &caps_word  &kp LS(LC(LA(LG(LEFT))))
-&trans  &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp NUMBER_4  &kp N5         &kp NUMBER_6  &kp N7             &kp N8           &kp N9  &kp RPAR    &trans
+&trans  &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp NUMBER_4  &kp N5         &kp NUMBER_6  &kp N7             &kp N8           &kp N9  &kp N0      &trans
 &trans  &kp LG(Z)     &kp LG(X)     &kp LG(C)     &kp LG(V)     &trans         &kp C_MUTE    &kp C_VOLUME_DOWN  &kp C_VOLUME_UP  &trans  &sl 5       &td0
                                     &trans        &trans        &trans         &trans        &kp DEL            &trans
             >;
