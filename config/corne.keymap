@@ -97,14 +97,6 @@
             tapping-term-ms = <180>;
             flavor = "tap-preferred";
         };
-
-        new_behavior_keyrepeat: new_behavior_keyrepeat {
-            compatible = "zmk,behavior-key-repeat";
-            label = "NEW_BEHAVIOR_KEYREPEAT";
-            #binding-cells = <0>;
-            usage-pages =
-            usage-pages;
-        };
     };
 
     macros {
